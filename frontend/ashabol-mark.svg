@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AshaBol</title>
+  <desc id="desc">A speech bubble with a voice waveform</desc>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="#0f625e"/>
+  <path d="M28 39c0-8.3 6.7-15 15-15h42c8.3 0 15 6.7 15 15v32c0 8.3-6.7 15-15 15H62L43 104V86h0c-8.3 0-15-6.7-15-15V39Z" fill="#fff8e8"/>
+  <path d="M43 55v10m13-18v26m13-33v40m13-29v18m13-13v8" fill="none" stroke="#d77937" stroke-linecap="round" stroke-width="6"/>
+</svg>

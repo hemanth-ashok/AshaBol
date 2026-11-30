@@ -1,0 +1,9 @@
+{
+  "include": ["backend", "tests", "bench"],
+  "exclude": [".venv", "**/__pycache__", ".pytest_cache"],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic",
+  "executionEnvironments": [
+    {"root": ".", "extraPaths": ["."]}
+  ]
+}

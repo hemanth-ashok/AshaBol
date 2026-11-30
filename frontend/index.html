@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="description" content="AshaBol turns synthetic ANC visit notes spoken in Hindi or Hinglish into a checkable draft record. It gives no medical advice.">
+  <title>AshaBol — बोलकर रिकॉर्ड करें</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="honesty" role="note"><span aria-hidden="true">◆</span> <strong>Demo uses synthetic data only.</strong> AshaBol records data; it gives no medical advice.</div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AshaBol home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Asha<span class="brand-bol">Bol</span><small>VOICE VISIT NOTE</small></span></a>
+    <div class="top-actions">
+      <label class="sr-only" for="uiLanguage">Interface language</label>
+      <select id="uiLanguage" aria-label="Interface language"><option value="hi">हिन्दी</option><option value="en">English</option></select>
+      <button id="speechLanguage" class="small-button" type="button" aria-label="Speech language: Hindi">हिंदी · hi-IN</button>
+    </div>
+  </header>
+  <main>
+    <section class="voice-panel" aria-labelledby="voiceTitle">
+      <div class="section-kicker"><span>FIELD NOTE 01</span><span id="connectionStatus" class="live-status"><i></i> READY</span></div>
+      <h1 id="voiceTitle">बोलकर रिकॉर्ड करें</h1>
+      <p id="voiceSub" class="intro">घर की मुलाक़ात की जानकारी अपनी भाषा में बताएं।</p>
+      <button id="micButton" class="mic-button" type="button" aria-label="Start recording"><span class="mic-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="18" rx="5"></rect><path d="M7 15v1a9 9 0 0 0 18 0v-1M16 25v4m-5 0h10"></path></svg></span><span id="micLabel">सुनना शुरू करें</span></button>
+      <p id="speechNotice" class="notice hidden" role="status"></p>
+      <div class="sample-row">
+        <label for="sampleSelect" id="sampleLabel">डेमो नोट</label>
+        <select id="sampleSelect" aria-label="Choose sample note"><option value="">एक नमूना चुनें</option></select>
+        <button id="playSample" class="outline-button" type="button">▶ <span id="sampleButtonText">नमूना चलाएं</span></button>
+      </div>
+    </section>
+
+    <section class="transcript-card" aria-labelledby="transcriptTitle">
+      <div class="card-heading"><div><span class="section-kicker">HEARD NOTE</span><h2 id="transcriptTitle">आपकी बात</h2></div><span id="transcriptState" class="tiny-state">अभी खाली</span></div>
+      <div id="transcript" class="transcript" aria-live="polite" aria-atomic="true">माइक दबाएं, नमूना चुनें, या नीचे लिखें।</div>
+      <div class="voice-response" aria-live="polite"><div class="response-label"><span id="responseTitle">अगला कदम</span><div><button id="replay" class="text-button" type="button">↻ <span id="replayText">फिर सुनें</span></button><button id="stopSpeaking" class="text-button" type="button">■ <span id="stopText">आवाज़ रोकें</span></button></div></div><p id="sayText">बोलकर रिकॉर्ड करें।</p></div>
+      <div class="fallback-actions"><button id="confirmButton" class="outline-button" type="button">✓ <span id="confirmText">सही है</span></button><button id="undoButton" class="outline-button" type="button">↶ <span id="undoText">वापस</span></button></div>
+      <form id="typingForm" class="typing-form"><label for="typedNote" id="typeLabel">बोलना उपलब्ध न हो तो यहां लिखें</label><div class="typing-row"><input id="typedNote" type="text" autocomplete="off" placeholder="जैसे: Sunita, 24 saal…"><button type="submit" id="sendTyped">भेजें</button></div></form>
+    </section>
+
+    <section class="record-section" aria-labelledby="recordTitle">
+      <div class="section-heading"><div><span class="section-kicker">CHECK BEFORE EXPORT</span><h2 id="recordTitle">मुलाक़ात का रिकॉर्ड</h2></div><span id="completeBadge" class="completion">0 / 9 पूरे</span></div>
+      <div id="recordFields" class="record-fields"></div>
+      <div id="dangerFlag" class="danger-flag hidden" role="status"><span aria-hidden="true">⚑</span><strong>Flagged for ANM follow-up</strong><small>यह केवल दर्ज जानकारी का फ़्लैग है, चिकित्सा सलाह नहीं।</small></div>
+    </section>
+
+    <section class="export-section" aria-labelledby="exportTitle">
+      <div class="section-heading"><div><span class="section-kicker">TAKE IT WITH YOU</span><h2 id="exportTitle">निर्यात करें</h2></div></div>
+      <p id="exportHint" class="muted">सभी ज़रूरी जानकारी मिलने पर निर्यात खुलेगा।</p>
+      <div class="export-buttons"><button id="copyRow" type="button" disabled>कॉपी · रजिस्टर पंक्ति</button><button id="downloadCsv" type="button" disabled>CSV डाउनलोड</button><button id="downloadJson" type="button" disabled>JSON डाउनलोड</button></div>
+      <p id="exportFeedback" class="small-feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="visits-section" aria-labelledby="visitsTitle">
+      <div class="section-heading"><div><span class="section-kicker">THIS DEVICE ONLY</span><h2 id="visitsTitle">आज की मुलाक़ातें</h2></div><button id="clearVisits" class="text-button" type="button">सब हटाएं</button></div>
+      <div id="visitsList" class="visit-list"><p id="emptyVisits" class="muted">आज अभी कोई रिकॉर्ड सहेजा नहीं गया।</p></div>
+      <p class="storage-note">सूची सिर्फ़ इस ब्राउज़र के localStorage में रहती है। सर्वर पर कुछ सहेजा नहीं जाता।</p>
+    </section>
+  </main>
+  <footer><p>कोई चिकित्सा सलाह या निदान नहीं। कोई सरकारी सिस्टम कनेक्शन नहीं।</p><p id="llmStatus">LLM assist: key not set · rule-based extraction</p><p>Chrome में voice recognition इंटरनेट का उपयोग करता है और ऑडियो Google के सर्वर तक भेज सकता है।</p></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
